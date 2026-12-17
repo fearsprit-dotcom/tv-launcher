@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Launcher</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; background: #000; color: #fff;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
+  .top { position: absolute; top: 4vh; left: 5vw; right: 5vw; display: flex; justify-content: space-between; align-items: baseline; }
+  #greet { font-size: 3vh; color: #9a9a9f; }
+  #clock { font-size: 4vh; font-weight: 300; letter-spacing: 1px; }
+  #name { position: absolute; top: 22vh; left: 0; right: 0; text-align: center; font-size: 6vh; font-weight: 600; min-height: 8vh; }
+  .row { position: absolute; top: 40vh; left: 0; right: 0; display: flex; justify-content: center; gap: 3vw; }
+  .tile { width: 20vw; height: 20vw; max-height: 34vh; max-width: 34vh; border-radius: 2vh; display: flex;
+    align-items: center; justify-content: center; text-decoration: none; color: #fff;
+    font-size: 3.4vh; font-weight: 700; outline: none; border: 0;
+    transition: transform .18s ease, box-shadow .18s ease; }
+  .tile:focus, .tile.on { transform: scale(1.14); box-shadow: 0 0 0 .5vh #fff, 0 2vh 5vh rgba(255,255,255,.25); }
+  .yt { background: #e62117; } .ch { background: #1a73e8; }
+  .nf { background: #141414; color: #e50914; box-shadow: inset 0 0 0 .3vh #333; }
+  .sp { background: #1db954; color: #000; }
+  .hint { position: absolute; bottom: 4vh; width: 100%; text-align: center; font-size: 2.2vh; color: #666; }
+</style>
+</head>
+<body>
+  <div class="top"><div id="greet"></div><div id="clock"></div></div>
+  <div id="name"></div>
+  <div class="row" id="row">
+    <a class="tile yt" href="https://www.youtube.com/tv" data-name="YouTube">YouTube</a>
+    <a class="tile ch" href="https://www.google.com" data-name="Chrome (Google)">Chrome</a>
+    <a class="tile nf" href="https://www.netflix.com/browse" data-name="Netflix">NETFLIX</a>
+    <a class="tile sp" href="https://open.spotify.com" data-name="Spotify">Spotify</a>
+  </div>
+  <div class="hint">Panah kiri/kanan untuk memilih, OK untuk membuka</div>
+<script>
+(function () {
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var nameEl = document.getElementById('name');
+  var idx = 0;
+  function focusTile(i) {
+    idx = (i + tiles.length) % tiles.length;
+    tiles.forEach(function (t) { t.classList.remove('on'); });
+    tiles[idx].classList.add('on');
+    tiles[idx].focus();
+    nameEl.textContent = tiles[idx].getAttribute('data-name');
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key, c = e.keyCode;
+    if (k === 'ArrowRight' || c === 39) { focusTile(idx + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || c === 37) { focusTile(idx - 1); e.preventDefault(); }
+    else if (k === 'Enter' || c === 13) { window.location.href = tiles[idx].href; e.preventDefault(); }
+  });
+  tiles.forEach(function (t, i) { t.addEventListener('mouseover', function () { focusTile(i); }); });
+  function tick() {
+    var d = new Date(), h = d.getHours(), m = ('0' + d.getMinutes()).slice(-2);
+    document.getElementById('clock').textContent = ('0' + h).slice(-2) + ':' + m;
+    document.getElementById('greet').textContent =
+      h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
+  }
+  tick(); setInterval(tick, 20000);
+  focusTile(0);
+})();
+</script>
+</body>
+</html>
