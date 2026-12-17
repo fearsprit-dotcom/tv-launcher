@@ -31,7 +31,8 @@
   .tile .dot { width: 8vh; height: 8vh; border-radius: 50%; display: flex; align-items: center;
     justify-content: center; font-size: 4vh; font-weight: 800; background: var(--c); color: #fff;
     box-shadow: 0 0 3vh var(--c); }
-  .tile .ico { width: 9vh; height: 9vh; object-fit: contain; display: none; }
+  .tile .ico { max-width: 84%; max-height: 72%; object-fit: contain; display: none; }
+  .tile.hasimg .dot, .tile.hasimg .lbl { display: none; }
   .tile .lbl { font-size: 2.8vh; font-weight: 600; text-shadow: 0 .3vh 1vh rgba(0,0,0,.35); }
   .tile:focus, .tile.on { transform: scale(1.12);
     background: linear-gradient(145deg, rgba(255,255,255,.38), rgba(255,255,255,.12));
@@ -46,10 +47,10 @@
   <div class="top"><div id="greet"></div><div id="clock"></div></div>
   <div id="name"></div>
   <div class="row" id="row">
-    <a class="tile yt" href="https://www.youtube.com/tv" data-name="YouTube"><span class="dot">&#9654;</span><img class="ico" src="icons/youtube.png" alt="" onload="this.style.display='block';this.previousSibling.style.display='none'"><span class="lbl">YouTube</span></a>
-    <a class="tile ch" href="https://www.google.com" data-name="Chrome (Google)"><span class="dot">G</span><img class="ico" src="icons/chrome.png" alt="" onload="this.style.display='block';this.previousSibling.style.display='none'"><span class="lbl">Chrome</span></a>
-    <a class="tile nf" href="https://www.netflix.com/browse" data-name="Netflix"><span class="dot">N</span><img class="ico" src="icons/netflix.png" alt="" onload="this.style.display='block';this.previousSibling.style.display='none'"><span class="lbl">Netflix</span></a>
-    <a class="tile sp" href="https://open.spotify.com" data-name="Spotify"><span class="dot">&#9835;</span><img class="ico" src="icons/spotify.png" alt="" onload="this.style.display='block';this.previousSibling.style.display='none'"><span class="lbl">Spotify</span></a>
+    <a class="tile yt" href="https://www.youtube.com/tv" data-name="YouTube"><span class="dot">&#9654;</span><img class="ico" src="icons/youtube.png" alt="" onload="this.style.display='block';this.parentNode.className+=' hasimg'"><span class="lbl">YouTube</span></a>
+    <a class="tile ch" href="https://www.google.com" data-name="Chrome (Google)"><span class="dot">G</span><img class="ico" src="icons/chrome.png" alt="" onload="this.style.display='block';this.parentNode.className+=' hasimg'"><span class="lbl">Chrome</span></a>
+    <a class="tile nf" href="https://www.netflix.com/browse" data-name="Netflix"><span class="dot">N</span><img class="ico" src="icons/netflix.png" alt="" onload="this.style.display='block';this.parentNode.className+=' hasimg'"><span class="lbl">Netflix</span></a>
+    <a class="tile sp" href="https://open.spotify.com" data-name="Spotify"><span class="dot">&#9835;</span><img class="ico" src="icons/spotify.png" alt="" onload="this.style.display='block';this.parentNode.className+=' hasimg'"><span class="lbl">Spotify</span></a>
   </div>
   <div class="hint">Panah kiri/kanan untuk memilih, OK untuk membuka</div>
 <script>
