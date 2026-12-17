@@ -6,6 +6,91 @@
 <title>TV Launcher</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; color: #fff; overflow: hidden;
+    font-family: -apple-system, "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(40vw 40vw at 12% 18%, rgba(124,58,237,.75), transparent 70%),
+      radial-gradient(45vw 45vw at 88% 22%, rgba(37,99,235,.70), transparent 70%),
+      radial-gradient(50vw 50vw at 70% 95%, rgba(236,72,153,.60), transparent 70%),
+      radial-gradient(40vw 40vw at 15% 90%, rgba(20,184,166,.45), transparent 70%),
+      #0a0a1f; }
+  .top { position: absolute; top: 4vh; left: 5vw; right: 5vw; display: flex; justify-content: space-between; align-items: baseline; }
+  #greet { font-size: 3vh; color: rgba(255,255,255,.7); }
+  #clock { font-size: 4vh; font-weight: 300; letter-spacing: 1px; }
+  #name { position: absolute; top: 20vh; left: 0; right: 0; text-align: center; font-size: 6vh; font-weight: 600;
+    min-height: 8vh; text-shadow: 0 .4vh 2vh rgba(0,0,0,.35); }
+  .row { position: absolute; top: 38vh; left: 0; right: 0; display: flex; justify-content: center; gap: 3vw; }
+  .tile { --c: #fff; width: 20vw; height: 20vw; max-height: 34vh; max-width: 34vh; border-radius: 3vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2vh;
+    text-decoration: none; color: #fff; outline: none;
+    background: linear-gradient(145deg, rgba(255,255,255,.22), rgba(255,255,255,.06));
+    border: 1px solid rgba(255,255,255,.30);
+    -webkit-backdrop-filter: blur(18px) saturate(160%); backdrop-filter: blur(18px) saturate(160%);
+    box-shadow: 0 1.5vh 4vh rgba(0,0,0,.30), inset 0 1px 0 rgba(255,255,255,.45);
+    transition: transform .18s ease, box-shadow .18s ease, background .18s ease; }
+  .tile .dot { width: 8vh; height: 8vh; border-radius: 50%; display: flex; align-items: center;
+    justify-content: center; font-size: 4vh; font-weight: 800; background: var(--c); color: #fff;
+    box-shadow: 0 0 3vh var(--c); }
+  .tile .ico { width: 9vh; height: 9vh; object-fit: contain; display: none; }
+  .tile .lbl { font-size: 2.8vh; font-weight: 600; text-shadow: 0 .3vh 1vh rgba(0,0,0,.35); }
+  .tile:focus, .tile.on { transform: scale(1.12);
+    background: linear-gradient(145deg, rgba(255,255,255,.38), rgba(255,255,255,.12));
+    border-color: rgba(255,255,255,.75);
+    box-shadow: 0 0 6vh var(--c), 0 2.5vh 6vh rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.7); }
+  .yt { --c: #ff2d2d; } .ch { --c: #4285f4; } .nf { --c: #e50914; } .sp { --c: #1ed760; }
+  .sp .dot { color: #04210f; }
+  .hint { position: absolute; bottom: 4vh; width: 100%; text-align: center; font-size: 2.2vh; color: rgba(255,255,255,.55); }
+</style>
+</head>
+<body>
+  <div class="top"><div id="greet"></div><div id="clock"></div></div>
+  <div id="name"></div>
+  <div class="row" id="row">
+    <a class="tile yt" href="https://www.youtube.com/tv" data-name="YouTube"><span class="dot">&#9654;</span><img class="ico" src="icons/youtube.png" alt="" onload="this.style.display='block';this.previousSibling.style.display='none'"><span class="lbl">YouTube</span></a>
+    <a class="tile ch" href="https://www.google.com" data-name="Chrome (Google)"><span class="dot">G</span><img class="ico" src="icons/chrome.png" alt="" onload="this.style.display='block';this.previousSibling.style.display='none'"><span class="lbl">Chrome</span></a>
+    <a class="tile nf" href="https://www.netflix.com/browse" data-name="Netflix"><span class="dot">N</span><img class="ico" src="icons/netflix.png" alt="" onload="this.style.display='block';this.previousSibling.style.display='none'"><span class="lbl">Netflix</span></a>
+    <a class="tile sp" href="https://open.spotify.com" data-name="Spotify"><span class="dot">&#9835;</span><img class="ico" src="icons/spotify.png" alt="" onload="this.style.display='block';this.previousSibling.style.display='none'"><span class="lbl">Spotify</span></a>
+  </div>
+  <div class="hint">Panah kiri/kanan untuk memilih, OK untuk membuka</div>
+<script>
+(function () {
+  var tiles = Array.prototype.slice.call(document.querySelectorAll('.tile'));
+  var nameEl = document.getElementById('name');
+  var idx = 0;
+  function focusTile(i) {
+    idx = (i + tiles.length) % tiles.length;
+    tiles.forEach(function (t) { t.classList.remove('on'); });
+    tiles[idx].classList.add('on');
+    tiles[idx].focus();
+    nameEl.textContent = tiles[idx].getAttribute('data-name');
+  }
+  document.addEventListener('keydown', function (e) {
+    var k = e.key, c = e.keyCode;
+    if (k === 'ArrowRight' || c === 39) { focusTile(idx + 1); e.preventDefault(); }
+    else if (k === 'ArrowLeft' || c === 37) { focusTile(idx - 1); e.preventDefault(); }
+    else if (k === 'Enter' || c === 13) { window.location.href = tiles[idx].href; e.preventDefault(); }
+  });
+  tiles.forEach(function (t, i) { t.addEventListener('mouseover', function () { focusTile(i); }); });
+  function tick() {
+    var d = new Date(), h = d.getHours(), m = ('0' + d.getMinutes()).slice(-2);
+    document.getElementById('clock').textContent = ('0' + h).slice(-2) + ':' + m;
+    document.getElementById('greet').textContent =
+      h < 11 ? 'Selamat pagi' : h < 15 ? 'Selamat siang' : h < 18 ? 'Selamat sore' : 'Selamat malam';
+  }
+  tick(); setInterval(tick, 20000);
+  focusTile(0);
+})();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TV Launcher</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { height: 100%; background: #000; color: #fff;
     font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; overflow: hidden; }
   .top { position: absolute; top: 4vh; left: 5vw; right: 5vw; display: flex; justify-content: space-between; align-items: baseline; }
